@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Repear In A Ghost Trains And Flexbox Horror Poly Vs Mono 2026 GAMES</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Base typography & dark neon horror + aurora aesthetic */
+    :root {
+      --bg-void: #05050a;
+      --bg-surface: rgba(14, 15, 28, 0.82);
+      --neon-cyan: #00f5ff;
+      --neon-pink: #ff2a85;
+      --neon-purple: #a855f7;
+      --neon-lime: #39ff14;
+      --neon-amber: #ffaa00;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-void);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-display {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+    }
+
+    /* Ambient aurora + ghost train grid backdrop */
+    .aurora-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 42, 133, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(0, 245, 255, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.24), transparent 48%),
+        linear-gradient(180deg, #05050a 0%, #090a16 55%, #05040c 100%);
+      animation: auroraShift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraShift {
+      0% {
+        filter: hue-rotate(0deg) saturate(1.15);
+      }
+      50% {
+        filter: hue-rotate(28deg) saturate(1.35);
+      }
+      100% {
+        filter: hue-rotate(-22deg) saturate(1.2);
+      }
+    }
+
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(0, 245, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 42, 133, 0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 88%);
+    }
+
+    /* 2-second ease neon glow hover animation required across buttons and flexbox title cards */
+    .neon-2s-btn {
+      transition: all 2s ease;
+      box-shadow:
+        0 0 8px rgba(0, 245, 255, 0.25),
+        0 0 18px rgba(168, 85, 247, 0.15),
+        inset 0 0 6px rgba(255, 255, 255, 0.05);
+    }
+
+    .neon-2s-btn:hover,
+    .neon-2s-btn:focus-visible {
+      transition: all 2s ease;
+      transform: translateY(-3px) scale(1.015);
+      border-color: var(--neon-cyan);
+      box-shadow:
+        0 0 18px rgba(0, 245, 255, 0.85),
+        0 0 38px rgba(255, 42, 133, 0.72),
+        0 0 64px rgba(168, 85, 247, 0.65),
+        inset 0 0 16px rgba(0, 245, 255, 0.35);
+    }
+
+    .flexbox-title-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.95rem 1.15rem;
+      border-radius: 1rem;
+      background: linear-gradient(125deg, rgba(17, 24, 39, 0.88), rgba(30, 16, 48, 0.82));
+      border: 1px solid rgba(0, 245, 255, 0.32);
+      cursor: pointer;
+      text-align: left;
+      transition: all 2s ease;
+      box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.45),
+        0 0 10px rgba(168, 85, 247, 0.18);
+    }
+
+    .flexbox-title-card:hover,
+    .flexbox-title-card:focus-visible {
+      transition: all 2s ease;
+      transform: translateX(4px) scale(1.015);
+      border-color: var(--neon-pink);
+      background: linear-gradient(125deg, rgba(24, 18, 46, 0.96), rgba(14, 36, 52, 0.92));
+      box-shadow:
+        0 0 20px rgba(255, 42, 133, 0.82),
+        0 0 42px rgba(0, 245, 255, 0.7),
+        0 0 70px rgba(57, 255, 20, 0.35),
+        inset 0 0 18px rgba(255, 42, 133, 0.25);
+    }
+
+    /* VR Stereoscopic / HUD styling when VR Mode is active */
+    .vr-active .vr-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      position: relative;
+    }
+
+    .vr-active .vr-lens-overlay {
+      display: flex;
+    }
+
+    .vr-lens-overlay {
+      display: none;
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border: 2px solid rgba(0, 245, 255, 0.65);
+      border-radius: 1rem;
+      box-shadow: inset 0 0 45px rgba(255, 42, 133, 0.35);
+      z-index: 15;
+    }
+
+    .vr-tilt-box {
+      transition: transform 0.2s ease-out;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(10, 12, 24, 0.8);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00f5ff, #ff2a85);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white">
+  <!-- Ambient Background Layers -->
+  <div class="aurora-backdrop" aria-hidden="true"></div>
+  <div class="cyber-grid" aria-hidden="true"></div>
+
+  <!-- Fireworks Canvas Overlay (active during outside-dialog close & celebrations) -->
+  <canvas id="fireworksCanvas" class="fixed inset-0 z-50 pointer-events-none hidden" aria-hidden="true"></canvas>
+
+  <!-- Main App Wrapper -->
+  <div id="appContainer" class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
+    <!-- Top Header Banner -->
+    <header class="rounded-3xl bg-slate-950/80 border border-cyan-400/30 p-4 sm:p-7 mb-6 backdrop-blur-xl shadow-[0_0_40px_rgba(0,245,255,0.14)]">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-2">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-pink-500/15 border border-pink-400/40 text-xs font-semibold tracking-wider uppercase text-pink-300">
+            <span>2026 Ghost Train Arcade</span>
+            <span>•</span>
+            <span class="text-cyan-300">Poly vs Mono Flexbox Horror</span>
+            <span>•</span>
+            <span class="text-purple-300">Multi-Voice AI + VR Portal</span>
+          </div>
+          <h1 class="font-display text-xl sm:text-3xl lg:text-4xl font-black tracking-tight bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-amber-300 bg-clip-text text-transparent leading-tight">
+            Restaurant Repear In A Ghost Trains And Flexbox Horror Poly Vs Mono 2026 GAMES
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-3xl">
+            Click any <span class="text-cyan-300 font-semibold">Flexbox Title</span> in the table below to launch its portal immediately, hear rotating <span class="text-pink-300 font-semibold">AI voice personas</span> speak out loud, trigger <span class="text-purple-300 font-semibold">horror synth &amp; SFX</span>, inspect the <span class="text-amber-300 font-semibold">Portal + Portal Below</span> view, or click outside the modal dialog for <span class="text-emerald-300 font-semibold">fireworks + boom/crackle SFX</span>.
+          </p>
+        </div>
+
+        <!-- Global Interactive Controls -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+          <button
+            id="toggleVrGlobalBtn"
+            type="button"
+            class="neon-2s-btn px-4 py-2.5 rounded-xl bg-indigo-950/90 border border-cyan-400/50 text-cyan-200 font-semibold text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
+            aria-pressed="false"
+          >
+            <span>🥽</span>
+            <span id="vrGlobalLabel">VR Mode: OFF</span>
+          </button>
+
+          <button
+            id="toggleMusicBtn"
+            type="button"
+            class="neon-2s-btn px-4 py-2.5 rounded-xl bg-fuchsia-950/90 border border-pink-400/50 text-pink-200 font-semibold text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
+            aria-pressed="false"
+          >
+            <span>🎵</span>
+            <span id="musicLabel">Horror Synth: OFF</span>
+          </button>
+
+          <button
+            id="toggleMuteBtn"
+            type="button"
+            class="neon-2s-btn px-4 py-2.5 rounded-xl bg-slate-900/90 border border-purple-400/50 text-purple-200 font-semibold text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
+            aria-pressed="false"
+          >
+            <span id="muteIcon">🔊</span>
+            <span id="muteLabel">SFX &amp; AI Voice: ON</span>
+          </button>
+
+          <button
+            id="testFireworksBtn"
+            type="button"
+            class="neon-2s-btn px-4 py-2.5 rounded-xl bg-amber-950/80 border border-amber-400/50 text-amber-200 font-semibold text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
+          >
+            <span>🎆</span>
+            <span>Fireworks Burst</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Telemetry / Voice Persona Bar -->
+      <div class="mt-5 pt-4 border-t border-slate-800/90 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="rounded-2xl bg-slate-900/75 border border-cyan-500/20 px-4 py-2.5 flex items-center justify-between gap-2">
+          <span class="text-slate-400">Active AI Voice Persona:</span>
+          <span id="activeVoicePersona" class="font-bold text-cyan-300 truncate">Ready on Click</span>
+        </div>
+        <div class="rounded-2xl bg-slate-900/75 border border-pink-500/20 px-4 py-2.5 flex items-center justify-between gap-2">
+          <span class="text-slate-400">Last Launched Title:</span>
+          <span id="lastClickedTitle" class="font-bold text-pink-300 truncate">None yet</span>
+        </div>
+        <div class="rounded-2xl bg-slate-900/75 border border-purple-500/20 px-4 py-2.5 flex items-center justify-between gap-2">
+          <span class="text-slate-400">Total Portal Launches:</span>
+          <span id="totalClicksCounter" class="font-bold text-purple-300">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Status / Toast Banner (replaces alert/confirm) -->
+    <div id="statusBanner" class="hidden mb-5 rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium border border-cyan-400/40 bg-cyan-950/60 text-cyan-100 flex items-center justify-between gap-3 backdrop-blur-md">
+      <span id="statusBannerText">System initialized.</span>
+      <button id="dismissBannerBtn" type="button" class="text-cyan-300 hover:text-white font-bold px-2 py-1 rounded-lg cursor-pointer">✕</button>
+    </div>
+
+    <!-- Main 8-Link Flexbox Title Table Section -->
+    <section aria-label="8 Ghost Train & Flexbox Horror Games Table" class="rounded-3xl bg-slate-950/80 border border-purple-400/30 p-3 sm:p-6 backdrop-blur-xl shadow-[0_0_50px_rgba(168,85,247,0.15)]">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4 px-1">
+        <div>
+          <h2 class="font-display text-base sm:text-xl font-bold text-white flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+            8 Flexbox Title Portals Table
+          </h2>
+          <p class="text-xs text-slate-400">
+            Hover any Flexbox title for a 2-second ease neon glow; click it to open the link portal immediately.
+          </p>
+        </div>
+        <div class="text-xs text-slate-300 bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-xl">
+          Tip: Click outside the popup dialog to close + trigger <span class="text-amber-300 font-semibold">Fireworks &amp; Boom SFX</span>
+        </div>
+      </div>
+
+      <!-- Responsive Table Container -->
+      <div class="w-full overflow-x-auto rounded-2xl border border-slate-800/90 bg-slate-900/50">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b border-cyan-500/25 bg-slate-900/95 text-[11px] sm:text-xs uppercase tracking-wider text-cyan-300">
+              <th class="py-3.5 px-3 sm:px-4 w-14 text-center">#</th>
+              <th class="py-3.5 px-3 sm:px-4">Title (Click Flexbox Title to Launch Link Immediately)</th>
+              <th class="py-3.5 px-3 sm:px-4 hidden md:table-cell">Horror &amp; Layout Mode</th>
+              <th class="py-3.5 px-3 sm:px-4 hidden lg:table-cell">AI Voice &amp; VR Cue</th>
+              <th class="py-3.5 px-3 sm:px-4 text-right">Clicks</th>
+            </tr>
+          </thead>
+          <tbody id="gamesTableBody" class="divide-y divide-slate-800/80">
+            <!-- Rows dynamically populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="mt-6 text-center text-xs text-slate-400 space-y-1">
+      <p>
+        Restaurant Repear In A Ghost Trains And Flexbox Horror Poly Vs Mono 2026 GAMES • Single-File Interactive Portal
+      </p>
+      <p class="text-slate-500">
+        Note: Some external game sites may restrict embedding inside an iframe due to their own frame headers; if a frame blocks embedding, use "Open Direct Link in New Tab" right inside the modal.
+      </p>
+    </footer>
+  </div>
+
+  <!-- MODAL DIALOG BOX FOR LINK PORTAL + PORTAL BELOW -->
+  <div
+    id="portalModalBackdrop"
+    class="fixed inset-0 z-40 hidden items-center justify-center p-2 sm:p-5 bg-black/80 backdrop-blur-md transition-opacity duration-300"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalGameTitle"
+  >
+    <!-- Clicking inside #portalModalDialog will NOT trigger backdrop close; clicking outside (#portalModalBackdrop) WILL! -->
+    <div
+      id="portalModalDialog"
+      class="relative w-full max-w-6xl max-h-[94vh] overflow-y-auto rounded-3xl bg-slate-950/95 border-2 border-cyan-400/60 p-3 sm:p-6 shadow-[0_0_70px_rgba(0,245,255,0.32),0_0_110px_rgba(255,42,133,0.22)]"
+    >
+      <!-- Modal Header -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4 border-b border-slate-800">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span id="modalIndexBadge" class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 font-bold">
+              PORTAL #1
+            </span>
+            <span id="modalVoiceBadge" class="px-2.5 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/50 text-pink-300 font-semibold">
+              AI Voice: Phantom Conductor
+            </span>
+            <span id="modalUrlText" class="text-slate-400 truncate max-w-xs sm:max-w-md"></span>
+          </div>
+          <h3 id="modalGameTitle" class="font-display text-lg sm:text-2xl font-black text-white truncate">
+            Game Title
+          </h3>
+        </div>
+
+        <!-- Modal Action Buttons (all with 2s ease neon glow hover) -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            id="modalReplayVoiceBtn"
+            type="button"
+            class="neon-2s-btn px-3 py-2 rounded-xl bg-purple-950/90 border border-purple-400/50 text-purple-200 text-xs font-semibold cursor-pointer"
+          >
+            🗣️ Speak Again
+          </button>
+          <button
+            id="modalVrToggleBtn"
+            type="button"
+            class="neon-2s-btn px-3 py-2 rounded-xl bg-indigo-950/90 border border-cyan-400/50 text-cyan-200 text-xs font-semibold cursor-pointer"
+          >
+            🥽 Toggle VR
+          </button>
+          <button
+            id="modalReloadBtn"
+            type="button"
+            class="neon-2s-btn px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-slate-200 text-xs font-semibold cursor-pointer"
+          >
+            🔄 Reload
+          </button>
+          <a
+            id="modalExternalLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="neon-2s-btn px-3 py-2 rounded-xl bg-emerald-950/90 border border-emerald-400/50 text-emerald-200 text-xs font-semibold inline-flex items-center gap-1"
+          >
+            ↗ Open Tab
+          </a>
+          <button
+            id="modalCloseBtn"
+            type="button"
+            class="neon-2s-btn px-3.5 py-2 rounded-xl bg-rose-950/90 border border-rose-400/60 text-rose-200 text-xs font-bold cursor-pointer"
+          >
+            ✕ Close
+          </button>
+        </div>
+      </div>
+
+      <!-- VR / Portal Browser Container -->
+      <div id="modalPortalStageWrapper" class="mt-4 relative rounded-2xl bg-black border border-cyan-500/35 overflow-hidden">
+        <!-- VR HUD Overlay -->
+        <div class="vr-lens-overlay flex-col justify-between p-3">
+          <div class="flex items-center justify-between text-[11px] font-mono text-cyan-300 bg-black/60 px-3 py-1 rounded-full border border-cyan-400/40">
+            <span>VR STEREO LENS // GHOST TRAIN HUD</span>
+            <span id="vrYawReadout">YAW: 0° | PITCH: 0°</span>
+          </div>
+          <div class="mx-auto w-8 h-8 rounded-full border border-pink-400/80 flex items-center justify-center text-pink-300 text-xs">
+            +
+          </div>
+        </div>
+
+        <!-- Stereoscopic 2-Pane Split when VR is enabled, Single Full Portal when OFF -->
+        <div id="vrSplitContainer" class="vr-stage vr-tilt-box w-full">
+          <div class="relative w-full h-[320px] sm:h-[420px] bg-slate-950">
+            <iframe
+              id="portalIframePrimary"
+              src="about:blank"
+              title="Primary Game Portal Browser"
+              class="w-full h-full border-0 bg-slate-950"
+              loading="eager"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            ></iframe>
+          </div>
+
+          <!-- Second VR Eye Pane (visible in VR mode) -->
+          <div id="vrRightEyePane" class="hidden relative w-full h-[320px] sm:h-[420px] bg-slate-950 border-l border-pink-500/40">
+            <iframe
+              id="portalIframeSecondary"
+              src="about:blank"
+              title="VR Right Eye Portal Browser"
+              class="w-full h-full border-0 bg-slate-950"
+              loading="eager"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Portal Info & Fallback Bar -->
+        <div class="px-4 py-2.5 bg-slate-900/95 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-300">
+          <span id="portalStatusCaption">
+            Portal Browser loaded inside dialog. Move mouse/touch inside VR stage to tilt perspective.
+          </span>
+          <span class="text-amber-300 font-medium">
+            Click outside this dialog box to close + trigger Fireworks!
+          </span>
+        </div>
+      </div>
+
+      <!-- PORTAL BELOW SECTION (Explicitly pops up / expands right below the main portal inside the dialog) -->
+      <div
+        id="portalBelowPanel"
+        class="mt-4 rounded-2xl bg-gradient-to-r from-fuchsia-950/65 via-slate-900/90 to-cyan-950/65 border border-pink-400/40 p-4 shadow-[0_0_25px_rgba(255,42,133,0.18)]"
+      >
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-pink-500/20 border border-pink-400/50 text-pink-200 font-display text-xs font-bold tracking-wide">
+              ⬇ PORTAL BELOW
+            </span>
+            <h4 id="portalBelowTitle" class="font-bold text-sm sm:text-base text-cyan-200">
+              Sub-Portal Companion Deck
+            </h4>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="toggleBelowFrameBtn"
+              type="button"
+              class="neon-2s-btn px-3 py-1.5 rounded-xl bg-slate-950 border border-cyan-400/50 text-cyan-200 text-xs font-semibold cursor-pointer"
+            >
+              Toggle Below Live Mirror
+            </button>
+          </div>
+        </div>
+
+        <p id="portalBelowDescription" class="text-xs sm:text-sm text-slate-300 mb-3">
+          Portal Below synchronized with the active link. Inspect horror mechanics, switch between Poly/Mono Flexbox &amp; Ghost Train cues, or launch the secondary sub-portal view below.
+        </p>
+
+        <!-- Quick Switcher to jump between any of the 8 portals directly -->
+        <div class="mb-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-2">Quick Switch All 8 Portals:</div>
+          <div id="modalQuickSwitchRow" class="flex flex-wrap gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Collapsible / Active Portal Below Sub-Frame -->
+        <div id="portalBelowFrameWrapper" class="rounded-xl overflow-hidden border border-purple-400/40 bg-black h-48 sm:h-56">
+          <iframe
+            id="portalBelowIframe"
+            src="about:blank"
+            title="Portal Below Companion Browser"
+            class="w-full h-full border-0"
+            loading="lazy"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * RESTAURANT REPEAR IN A GHOST TRAINS AND FLEXBOX HORROR POLY VS MONO 2026 GAMES
+     * Complete Self-Contained Single-File Application
+     * =========================================================================
+     */
+
+    // 1. Exact 8 Links & Custom Horror/Flexbox/Ghost Train Titles
+    const GAMES_CATALOG = [
+      {
+        id: 1,
+        title: "Restaurant Repear In A Ghost Trains And Flexbox Horror Poly Vs Mono 2026 GAMES — Ghost Train Games",
+        shortLabel: "Ghost Train Games #1",
+        url: "https://ragesband1.github.io/December-14-2026-Ghost-Train-Games/",
+        mode: "Ghost Train • Poly/Mono Flexbox",
+        voicePersona: "Phantom Diner Chef (Deep & Eerie)",
+        pitch: 0.78,
+        rate: 0.94,
+        narration: "Opening Ghost Train Games! Beware the Restaurant Reaper aboard the midnight flexbox express!"
+      },
+      {
+        id: 2,
+        title: "Restaurant Repear In A Ghost Trains And Flexbox Horror Poly Vs Mono 2026 GAMES — 2.5 Seconds Each",
+        shortLabel: "2.5 Seconds Each",
+        url: "https://ragesband1.github.io/December-14-2026-Ghost-Train-Games-2-5-Seconds-Each/",
+        mode: "Micro-Horror • 2.5s Rush",
+        voicePersona: "Rapid Train Announcer (Fast & Urgent)",
+        pitch: 1.22,
+        rate: 1.18,
+        narration: "Two point five seconds each! Survive the hyper-speed ghost train micro-challenges before time snaps!"
+      },
+      {
+        id: 3,
+        title: "Restaurant Repear In A Ghost Trains And Flexbox Horror Poly Vs Mono 2026 GAMES — Goodluck Edition",
+        shortLabel: "Ghost Train Goodluck",
+        url: "https://ragesband1.github.io/December-14-2026-Ghost-Train-Games-Goodluck-/",
+        mode: "Cursed Luck • Ghost Train",
+        voicePersona: "Spectral Fortune Teller (Mystic & Smooth)",
+        pitch: 1.08,
+        rate: 0.92,
+        narration: "Good luck entering the cursed ghost train! The Restaurant Reaper watches every move you make."
+      },
+      {
+        id: 4,
+        title: "Restaurant Repear In A Ghost Trains And Flexbox Horror Poly Vs Mono 2026 GAMES — Success With Claude",
+        shortLabel: "Success With Claude",
+        url: "https://ragesband1.github.io/December-14-2026-Ghost-Train-Games-Success-With-Claude/",
+        mode: "AI Build • Ghost Train Horror",
+        voicePersona: "Cybernetic Rail Sentinel (Crisp & Robotic)",
+        pitch: 0.92,
+        rate: 1.04,
+        narration: "Launching Success With Claude Ghost Train Games! Engineered for neon horror and high-voltage thrills."
+      },
+      {
+        id: 5,
+        title: "Restaurant Repear In A Ghost Trains And Flexbox Horror Poly Vs Mono 2026 GAMES — Cursed Station Vlogger 3D VR Horror",
+        shortLabel: "Cursed Station Vlogger 3D VR",
+        url: "https://ragesband1.github.io/December-14-2026-GHOST-TRAIN-CURSED-STATION-VLOGGER-3D-VR-HORROR/",
+        mode: "3D VR Horror • Cursed Station",
+        voicePersona: "Lost Vlogger Spirit (Breathless & High)",
+        pitch: 1.32,
+        rate: 1.08,
+        narration: "Cursed Station Vlogger 3D VR Horror activated! Keep your camera rolling and watch the shadows behind you!"
+      },
+      {
+        id: 6,
+        title: "Restaurant Repear In A Ghost Trains And Flexbox Horror Poly Vs Mono 2026 GAMES — Cursed Souls Viral Doom 3D VR Horror",
+        shortLabel: "Cursed Souls Viral Doom 3D VR",
+        url: "https://ragesband1.github.io/December-14-2026-GHOST-TRAIN-CURSED-SOULS-VIRAL-DOOM-3D-VR-HORROR-/",
+        mode: "3D VR Doom • Cursed Souls",
+        voicePersona: "Abyssal Doom Warden (Low & Resonant)",
+        pitch: 0.68,
+        rate: 0.88,
+        narration: "Cursed Souls Viral Doom 3D VR Horror! Boundless spectral doom awaits inside the haunted train tunnel."
+      },
+      {
+        id: 7,
+        title: "Restaurant Repear In A Ghost Trains And Flexbox Horror Poly Vs Mono 2026 GAMES — Poly vs Mono Flexbox Horror Puzzle",
+        shortLabel: "Poly vs Mono Flexbox Puzzle",
+        url: "https://ragesband1.github.io/December-14-2026-Poly-vs-Mono-Flexbox-Horror-Puzzle/",
+        mode: "Poly vs Mono • Flexbox Puzzle",
+        voicePersona: "Flexbox Architect Entity (Sharp & Analytical)",
+        pitch: 1.02,
+        rate: 1.0,
+        narration: "Poly versus Mono Flexbox Horror Puzzle! Align your containers before the horror layout closes in!"
+      },
+      {
+        id: 8,
+        title: "Restaurant Repear In A Ghost Trains And Flexbox Horror Poly Vs Mono 2026 GAMES — Haunted Hearts Word Puzzle",
+        shortLabel: "Haunted Hearts Word Puzzle",
+        url: "https://haunted-hearts-word-puzzle.lovable.app/",
+        mode: "Haunted Hearts • Word Horror",
+        voicePersona: "Velvet Ghost Host (Warm & Haunting)",
+        pitch: 1.15,
+        rate: 0.95,
+        narration: "Haunted Hearts Word Puzzle unlocked! Spell your escape before the ghostly restaurant claims your heart."
+      }
+    ];
+
+    // 2. Persistent State Management (localStorage with safe fallback)
+    const STORAGE_KEY = "RR_GHOST_TRAIN_FLEXBOX_2026_STATE_V1";
+
+    const defaultState = {
+      clicksById: {},
+      totalClicks: 0,
+      lastClickedId: null,
+      vrMode: false,
+      musicOn: false,
+      muted: false,
+      voiceIndex: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          clicksById: parsed.clicksById && typeof parsed.clicksById === "object" ? parsed.clicksById : {}
+        };
+      } catch (err) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        // Ignore storage quota or privacy mode errors
+      }
+    }
+
+    let appState = loadState();
+    let activeGame = null;
+    let availableVoices = [];
+
+    // 3. Status Banner Helper (no alert/confirm)
+    function showBanner(message, tone = "cyan") {
+      const banner = document.getElementById("statusBanner");
+      const textEl = document.getElementById("statusBannerText");
+      if (!banner || !textEl) return;
+      textEl.textContent = message;
+      banner.classList.remove("hidden");
+    }
+
+    function hideBanner() {
+      const banner = document.getElementById("statusBanner");
+      if (banner) banner.classList.add("hidden");
+    }
+
+    // 4. Web Speech API Multi-Voice AI Narration (different voices/personas per click)
+    function refreshVoices() {
+      try {
+        if ("speechSynthesis" in window) {
+          availableVoices = window.speechSynthesis.getVoices() || [];
+        }
+      } catch (err) {
+        availableVoices = [];
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function speakGameVoice(game, forceSpeak = false) {
+      if (!game) return;
+      const personaLabel = document.getElementById("activeVoicePersona");
+      const modalVoiceBadge = document.getElementById("modalVoiceBadge");
+
+      // Rotate through available system voices + distinct per-game pitch/rate so every click sounds distinct
+      const voiceCount = availableVoices.length;
+      const chosenVoice = voiceCount > 0 ? availableVoices[appState.voiceIndex % voiceCount] : null;
+      const voiceNameDisplay = chosenVoice
+        ? `${game.voicePersona} [${chosenVoice.name.split(" ")[0]}]`
+        : game.voicePersona;
+
+      if (personaLabel) personaLabel.textContent = voiceNameDisplay;
+      if (modalVoiceBadge) modalVoiceBadge.textContent = `AI Voice: ${voiceNameDisplay}`;
+
+      appState.voiceIndex = (appState.voiceIndex + 1) % Math.max(1, voiceCount || 8);
+      saveState();
+
+      if (appState.muted && !forceSpeak) return;
+
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(game.narration);
+          if (chosenVoice) {
+            utterance.voice = chosenVoice;
+            utterance.lang = chosenVoice.lang || "en-US";
+          } else {
+            utterance.lang = "en-US";
+          }
+          // Vary pitch & rate slightly on each rotation so voices feel even more distinct
+          const jitter = ((appState.voiceIndex % 3) - 1) * 0.06;
+          utterance.pitch = Math.max(0.5, Math.min(1.8, game.pitch + jitter));
+          utterance.rate = Math.max(0.65, Math.min(1.5, game.rate));
+          utterance.volume = 1.0;
+
+          window.speechSynthesis.speak(utterance);
+        }
+      } catch (err) {
+        showBanner("AI Voice synthesis unavailable in this browser; sound effects still active.", "cyan");
+      }
+    }
+
+    // 5. Web Audio API Synthesizer (Click Horror Chime, Background Synth Music, Fireworks Boom & Crackle)
+    const AudioEngine = {
+      ctx: null,
+      musicInterval: null,
+      musicPlaying: false,
+
+      ensureContext() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+            }
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume();
+          }
+        } catch (err) {
+          this.ctx = null;
+        }
+        return this.ctx;
+      },
+
+      // Eerie neon horror chime + portal lock sound when clicking a Flexbox title
+      playPortalClickSfx(gameId = 1) {
+        if (appState.muted) return;
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+
+        try {
+          const now = ctx.currentTime;
+          const baseFreq = 180 + (gameId * 28);
+
+          // Eerie detuned sawtooth/sine sweep
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc1.type = "sawtooth";
+          osc2.type = "triangle";
+
+          osc1.frequency.setValueAtTime(baseFreq, now);
+          osc1.frequency.exponentialRampToValueAtTime(baseFreq * 1.5, now + 0.22);
+          osc1.frequency.exponentialRampToValueAtTime(baseFreq * 0.5, now + 0.55);
+
+          osc2.frequency.setValueAtTime(baseFreq * 1.015, now);
+          osc2.frequency.exponentialRampToValueAtTime(baseFreq * 1.515, now + 0.22);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.14, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 0.6);
+          osc2.stop(now + 0.6);
+        } catch (err) {
+          // Ignore audio errors
+        }
+      },
+
+      // Fireworks Boom + Sparkle Crackle synthesized sound effects
+      playFireworksSfx() {
+        if (appState.muted) return;
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+
+        try {
+          const now = ctx.currentTime;
+
+          // 1. Deep Fireworks Boom (low frequency drop + noise burst)
+          const boomOsc = ctx.createOscillator();
+          const boomGain = ctx.createGain();
+          boomOsc.type = "sine";
+          boomOsc.frequency.setValueAtTime(145, now);
+          boomOsc.frequency.exponentialRampToValueAtTime(32, now + 0.65);
+
+          boomGain.gain.setValueAtTime(0.001, now);
+          boomGain.gain.linearRampToValueAtTime(0.35, now + 0.02);
+          boomGain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+
+          boomOsc.connect(boomGain);
+          boomGain.connect(ctx.destination);
+          boomOsc.start(now);
+          boomOsc.stop(now + 0.72);
+
+          // 2. Filtered White Noise Burst for Blast + Crackle
+          const bufferSize = Math.floor(ctx.sampleRate * 1.1);
+          const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            // Intermittent crackle spikes in second half
+            const crackleGate = i > bufferSize * 0.25 ? (Math.random() > 0.92 ? 1.8 : 0.15) : 1.0;
+            output[i] = (Math.random() * 2 - 1) * crackleGate;
+          }
+
+          const whiteNoise = ctx.createBufferSource();
+          whiteNoise.buffer = noiseBuffer;
+
+          const bandpass = ctx.createBiquadFilter();
+          bandpass.type = "bandpass";
+          bandpass.frequency.setValueAtTime(1400, now);
+          bandpass.Q.setValueAtTime(0.8, now);
+
+          const noiseGain = ctx.createGain();
+          noiseGain.gain.setValueAtTime(0.001, now);
+          noiseGain.gain.linearRampToValueAtTime(0.22, now + 0.03);
+          noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+
+          whiteNoise.connect(bandpass);
+          bandpass.connect(noiseGain);
+          noiseGain.connect(ctx.destination);
+
+          whiteNoise.start(now);
+          whiteNoise.stop(now + 1.08);
+        } catch (err) {
+          // Ignore audio errors
+        }
+      },
+
+      // Background Horror Synth Ostinato Music
+      startMusic() {
+        if (this.musicPlaying) return;
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+
+        this.musicPlaying = true;
+        // Dark minor / phrygian ghost train pulse notes (Hz)
+        const notes = [110, 116.54, 130.81, 98, 87.31, 110, 146.83, 103.83];
+        let step = 0;
+
+        const playStep = () => {
+          if (!this.musicPlaying || appState.muted) return;
+          const activeCtx = this.ensureContext();
+          if (!activeCtx) return;
+
+          try {
+            const t = activeCtx.currentTime;
+            const freq = notes[step % notes.length];
+            step++;
+
+            const osc = activeCtx.createOscillator();
+            const filter = activeCtx.createBiquadFilter();
+            const gain = activeCtx.createGain();
+
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, t);
+
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(520, t);
+
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.07, t + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(activeCtx.destination);
+
+            osc.start(t);
+            osc.stop(t + 0.45);
+          } catch (err) {
+            // Ignore step error
+          }
+        };
+
+        playStep();
+        this.musicInterval = setInterval(playStep, 460);
+      },
+
+      stopMusic() {
+        this.musicPlaying = false;
+        if (this.musicInterval) {
+          clearInterval(this.musicInterval);
+          this.musicInterval = null;
+        }
+      }
+    };
+
+    // 6. Fireworks Canvas Animation Engine
+    const FireworksEngine = {
+      canvas: null,
+      ctx: null,
+      particles: [],
+      animId: null,
+      running: false,
+
+      init() {
+        this.canvas = document.getElementById("fireworksCanvas");
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext("2d");
+        this.resize();
+        window.addEventListener("resize", () => this.resize());
+      },
+
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      },
+
+      spawnBurst(centerX, centerY, count = 75) {
+        const palette = ["#00f5ff", "#ff2a85", "#a855f7", "#39ff14", "#ffaa00", "#ffffff"];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = 2.2 + Math.random() * 6.8;
+          const color = palette[Math.floor(Math.random() * palette.length)];
+          this.particles.push({
+            x: centerX,
+            y: centerY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.015,
+            size: 2 + Math.random() * 3.2,
+            color,
+            gravity: 0.085
+          });
+        }
+      },
+
+      triggerCelebration(x = null, y = null) {
+        if (!this.canvas || !this.ctx) this.init();
+        if (!this.canvas || !this.ctx) return;
+
+        this.resize();
+        this.canvas.classList.remove("hidden");
+        AudioEngine.playFireworksSfx();
+
+        const w = this.canvas.width;
+        const h = this.canvas.height;
+        const primaryX = typeof x === "number" ? x : w * (0.25 + Math.random() * 0.5);
+        const primaryY = typeof y === "number" ? y : h * (0.22 + Math.random() * 0.35);
+
+        // Launch 3 coordinated bursts
+        this.spawnBurst(primaryX, primaryY, 85);
+        setTimeout(() => {
+          this.spawnBurst(w * 0.25, h * 0.35, 65);
+          AudioEngine.playFireworksSfx();
+        }, 180);
+        setTimeout(() => {
+          this.spawnBurst(w * 0.75, h * 0.3, 65);
+        }, 340);
+
+        if (!this.running) {
+          this.running = true;
+          this.loop();
+        }
+      },
+
+      loop() {
+        if (!this.ctx || !this.canvas) return;
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            this.particles.splice(i, 1);
+            continue;
+          }
+
+          this.ctx.save();
+          this.ctx.globalAlpha = Math.max(0, p.alpha);
+          this.ctx.fillStyle = p.color;
+          this.ctx.shadowColor = p.color;
+          this.ctx.shadowBlur = 12;
+          this.ctx.beginPath();
+          this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          this.ctx.fill();
+          this.ctx.restore();
+        }
+
+        if (this.particles.length > 0) {
+          this.animId = requestAnimationFrame(() => this.loop());
+        } else {
+          this.running = false;
+          this.canvas.classList.add("hidden");
+        }
+      }
+    };
+
+    // 7. Render the 8-Game Flexbox Title Table
+    function renderGamesTable() {
+      const tbody = document.getElementById("gamesTableBody");
+      if (!tbody) return;
+
+      tbody.innerHTML = "";
+
+      GAMES_CATALOG.forEach((game) => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-900/70 transition-colors duration-300";
+
+        const clickCount = appState.clicksById[game.id] || 0;
+
+        // Column 1: Index Number
+        const tdNum = document.createElement("td");
+        tdNum.className = "py-3 px-3 sm:px-4 text-center font-display font-bold text-xs sm:text-sm text-cyan-300";
+        tdNum.textContent = String(game.id).padStart(2, "0");
+
+        // Column 2: Interactive Flexbox Title Button/Card (2s ease neon glow + instant portal launch)
+        const tdTitle = document.createElement("td");
+        tdTitle.className = "py-3 px-2 sm:px-4";
+
+        const flexBtn = document.createElement("button");
+        flexBtn.type = "button";
+        flexBtn.className = "flexbox-title-card group";
+        flexBtn.setAttribute("aria-label", `Launch ${game.title}`);
+
+        const flexLeft = document.createElement("div");
+        flexLeft.className = "flex flex-col gap-1 min-w-0";
+
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "font-bold text-xs sm:text-base text-white group-hover:text-cyan-200 transition-colors duration-500 leading-snug";
+        titleSpan.textContent = game.title;
+
+        const urlSpan = document.createElement("span");
+        urlSpan.className = "text-[11px] text-fuchsia-300/90 truncate";
+        urlSpan.textContent = game.url;
+
+        flexLeft.appendChild(titleSpan);
+        flexLeft.appendChild(urlSpan);
+
+        const flexRight = document.createElement("div");
+        flexRight.className = "shrink-0 flex items-center gap-2";
+
+        const launchBadge = document.createElement("span");
+        launchBadge.className = "px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-[11px] font-bold whitespace-nowrap";
+        launchBadge.textContent = "OPEN PORTAL →";
+
+        flexRight.appendChild(launchBadge);
+        flexBtn.appendChild(flexLeft);
+        flexBtn.appendChild(flexRight);
+
+        flexBtn.addEventListener("click", () => {
+          launchGamePortal(game);
+        });
+
+        tdTitle.appendChild(flexBtn);
+
+        // Column 3: Horror & Layout Mode
+        const tdMode = document.createElement("td");
+        tdMode.className = "py-3 px-3 sm:px-4 hidden md:table-cell text-xs text-slate-300";
+        tdMode.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-200 font-medium">${game.mode}</span>`;
+
+        // Column 4: AI Voice & VR Cue
+        const tdVoice = document.createElement("td");
+        tdVoice.className = "py-3 px-3 sm:px-4 hidden lg:table-cell text-xs text-pink-200";
+        tdVoice.textContent = game.voicePersona;
+
+        // Column 5: Click Counter
+        const tdClicks = document.createElement("td");
+        tdClicks.className = "py-3 px-3 sm:px-4 text-right font-mono text-xs sm:text-sm font-bold text-amber-300";
+        tdClicks.id = `clicks-cell-${game.id}`;
+        tdClicks.textContent = String(clickCount);
+
+        tr.appendChild(tdNum);
+        tr.appendChild(tdTitle);
+        tr.appendChild(tdMode);
+        tr.appendChild(tdVoice);
+        tr.appendChild(tdClicks);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    // 8. Quick Switch Buttons Inside Modal ("Portal Below" companion bar)
+    function renderModalQuickSwitch() {
+      const container = document.getElementById("modalQuickSwitchRow");
+      if (!container) return;
+      container.innerHTML = "";
+
+      GAMES_CATALOG.forEach((game) => {
+        const btn = document.createElement("button");
+        const isCurrent = activeGame && activeGame.id === game.id;
+        btn.type = "button";
+        btn.className = `neon-2s-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold cursor-pointer border ${
+          isCurrent
+            ? "bg-pink-600/40 border-pink-400 text-white"
+            : "bg-slate-900/90 border-slate-700 text-slate-300 hover:text-cyan-200"
+        }`;
+        btn.textContent = `#${game.id} ${game.shortLabel}`;
+        btn.addEventListener("click", () => {
+          launchGamePortal(game);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    // 9. Launch Game Portal Immediately (Voice + SFX + Modal + Portal Below)
+    function launchGamePortal(game) {
+      if (!game) return;
+      activeGame = game;
+
+      // Update counters & persistence
+      appState.clicksById[game.id] = (appState.clicksById[game.id] || 0) + 1;
+      appState.totalClicks = (appState.totalClicks || 0) + 1;
+      appState.lastClickedId = game.id;
+      saveState();
+
+      updateTelemetryUI();
+      renderGamesTable();
+      renderModalQuickSwitch();
+
+      // Play SFX & Speak AI Voice immediately
+      AudioEngine.playPortalClickSfx(game.id);
+      speakGameVoice(game, false);
+
+      // Populate Modal Details
+      const backdrop = document.getElementById("portalModalBackdrop");
+      const titleEl = document.getElementById("modalGameTitle");
+      const badgeEl = document.getElementById("modalIndexBadge");
+      const urlEl = document.getElementById("modalUrlText");
+      const extLink = document.getElementById("modalExternalLink");
+      const primaryIframe = document.getElementById("portalIframePrimary");
+      const secondaryIframe = document.getElementById("portalIframeSecondary");
+      const belowIframe = document.getElementById("portalBelowIframe");
+      const belowTitle = document.getElementById("portalBelowTitle");
+      const belowDesc = document.getElementById("portalBelowDescription");
+
+      if (titleEl) titleEl.textContent = game.title;
+      if (badgeEl) badgeEl.textContent = `PORTAL #${game.id}`;
+      if (urlEl) urlEl.textContent = game.url;
+      if (extLink) extLink.href = game.url;
+
+      if (primaryIframe) primaryIframe.src = game.url;
+      if (secondaryIframe && appState.vrMode) secondaryIframe.src = game.url;
+      if (belowIframe) belowIframe.src = game.url;
+
+      if (belowTitle) {
+        belowTitle.textContent = `Portal Below — ${game.shortLabel} (${game.mode})`;
+      }
+      if (belowDesc) {
+        belowDesc.textContent = `Portal Below active for ${game.url}. Speaks with ${game.voicePersona}. Click outside the dialog box at any moment to close with Fireworks & Boom SFX!`;
+      }
+
+      applyVrModeUI();
+
+      // Show Modal Dialog Box
+      if (backdrop) {
+        backdrop.classList.remove("hidden");
+        backdrop.classList.add("flex");
+      }
+    }
+
+    // 10. Close Modal Dialog Box (with Fireworks & Boom/Crackle SFX when clicking outside)
+    function closePortalModal(triggerFireworks = false, clickX = null, clickY = null) {
+      const backdrop = document.getElementById("portalModalBackdrop");
+      const primaryIframe = document.getElementById("portalIframePrimary");
+      const secondaryIframe = document.getElementById("portalIframeSecondary");
+      const belowIframe = document.getElementById("portalBelowIframe");
+
+      if (backdrop) {
+        backdrop.classList.add("hidden");
+        backdrop.classList.remove("flex");
+      }
+
+      // Stop speech if desired or keep clean state
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (err) {
+        // Ignore
+      }
+
+      // Reset iframes so background audio/frames don't leak after closing
+      if (primaryIframe) primaryIframe.src = "about:blank";
+      if (secondaryIframe) secondaryIframe.src = "about:blank";
+      if (belowIframe) belowIframe.src = "about:blank";
+
+      if (triggerFireworks) {
+        FireworksEngine.triggerCelebration(clickX, clickY);
+        showBanner("Dialog closed from outside — Fireworks & Boom/Crackle SFX triggered!", "amber");
+      }
+    }
+
+    // 11. VR Mode Toggle & Tilt Perspective
+    function applyVrModeUI() {
+      const container = document.getElementById("appContainer");
+      const vrGlobalLabel = document.getElementById("vrGlobalLabel");
+      const vrGlobalBtn = document.getElementById("toggleVrGlobalBtn");
+      const modalVrBtn = document.getElementById("modalVrToggleBtn");
+      const rightEyePane = document.getElementById("vrRightEyePane");
+      const secondaryIframe = document.getElementById("portalIframeSecondary");
+
+      if (appState.vrMode) {
+        container?.classList.add("vr-active");
+        if (vrGlobalLabel) vrGlobalLabel.textContent = "VR Mode: ON";
+        vrGlobalBtn?.setAttribute("aria-pressed", "true");
+        if (modalVrBtn) modalVrBtn.textContent = "🥽 VR: ON";
+        if (rightEyePane) rightEyePane.classList.remove("hidden");
+        if (secondaryIframe && activeGame && secondaryIframe.src === "about:blank") {
+          secondaryIframe.src = activeGame.url;
+        }
+      } else {
+        container?.classList.remove("vr-active");
+        if (vrGlobalLabel) vrGlobalLabel.textContent = "VR Mode: OFF";
+        vrGlobalBtn?.setAttribute("aria-pressed", "false");
+        if (modalVrBtn) modalVrBtn.textContent = "🥽 Toggle VR";
+        if (rightEyePane) rightEyePane.classList.add("hidden");
+      }
+    }
+
+    function toggleVrMode() {
+      appState.vrMode = !appState.vrMode;
+      saveState();
+      applyVrModeUI();
+      AudioEngine.playPortalClickSfx(appState.vrMode ? 5 : 2);
+      showBanner(`VR Mode ${appState.vrMode ? "ENABLED (Stereoscopic Split + Tilt HUD)" : "DISABLED"}.`);
+    }
+
+    // 12. Music & Mute Controls
+    function applyAudioUI() {
+      const musicLabel = document.getElementById("musicLabel");
+      const musicBtn = document.getElementById("toggleMusicBtn");
+      const muteIcon = document.getElementById("muteIcon");
+      const muteLabel = document.getElementById("muteLabel");
+      const muteBtn = document.getElementById("toggleMuteBtn");
+
+      if (musicLabel) musicLabel.textContent = appState.musicOn ? "Horror Synth: ON" : "Horror Synth: OFF";
+      musicBtn?.setAttribute("aria-pressed", String(appState.musicOn));
+
+      if (muteIcon) muteIcon.textContent = appState.muted ? "🔇" : "🔊";
+      if (muteLabel) muteLabel.textContent = appState.muted ? "SFX & AI Voice: MUTED" : "SFX & AI Voice: ON";
+      muteBtn?.setAttribute("aria-pressed", String(appState.muted));
+
+      if (appState.musicOn && !appState.muted) {
+        AudioEngine.startMusic();
+      } else {
+        AudioEngine.stopMusic();
+      }
+    }
+
+    function updateTelemetryUI() {
+      const lastEl = document.getElementById("lastClickedTitle");
+      const totalEl = document.getElementById("totalClicksCounter");
+      if (totalEl) totalEl.textContent = String(appState.totalClicks || 0);
+
+      if (lastEl) {
+        const found = GAMES_CATALOG.find((g) => g.id === appState.lastClickedId);
+        lastEl.textContent = found ? `#${found.id} ${found.shortLabel}` : "None yet";
+      }
+    }
+
+    // 13. Wire Up All Event Listeners
+    function bindEvents() {
+      // Dismiss banner
+      document.getElementById("dismissBannerBtn")?.addEventListener("click", hideBanner);
+
+      // VR toggle buttons
+      document.getElementById("toggleVrGlobalBtn")?.addEventListener("click", toggleVrMode);
+      document.getElementById("modalVrToggleBtn")?.addEventListener("click", toggleVrMode);
+
+      // Music toggle button
+      document.getElementById("toggleMusicBtn")?.addEventListener("click", () => {
+        appState.musicOn = !appState.musicOn;
+        saveState();
+        applyAudioUI();
+        showBanner(`Horror Synth Background Music ${appState.musicOn ? "STARTED" : "STOPPED"}.`);
+      });
+
+      // Mute toggle button
+      document.getElementById("toggleMuteBtn")?.addEventListener("click", () => {
+        appState.muted = !appState.muted;
+        saveState();
+        if (appState.muted && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        applyAudioUI();
+        showBanner(appState.muted ? "SFX, Synth & AI Voice MUTED." : "SFX & AI Voice UNMUTED.");
+      });
+
+      // Manual Fireworks button
+      document.getElementById("testFireworksBtn")?.addEventListener("click", (e) => {
+        FireworksEngine.triggerCelebration(e.clientX || null, e.clientY || null);
+        showBanner("Fireworks burst & boom/crackle sound effects launched!", "amber");
+      });
+
+      // Modal backdrop click -> closes modal immediately + fireworks & boom/crackle SFX
+      const backdrop = document.getElementById("portalModalBackdrop");
+      backdrop?.addEventListener("click", (e) => {
+        if (e.target === backdrop) {
+          closePortalModal(true, e.clientX, e.clientY);
+        }
+      });
+
+      // Modal close button
+      document.getElementById("modalCloseBtn")?.addEventListener("click", (e) => {
+        closePortalModal(true, e.clientX, e.clientY);
+      });
+
+      // Speak Again button inside modal
+      document.getElementById("modalReplayVoiceBtn")?.addEventListener("click", () => {
+        if (activeGame) {
+          speakGameVoice(activeGame, true);
+        }
+      });
+
+      // Reload portal iframe button
+      document.getElementById("modalReloadBtn")?.addEventListener("click", () => {
+        const pFrame = document.getElementById("portalIframePrimary");
+        const sFrame = document.getElementById("portalIframeSecondary");
+        const bFrame = document.getElementById("portalBelowIframe");
+        if (activeGame) {
+          if (pFrame) pFrame.src = activeGame.url;
+          if (sFrame && appState.vrMode) sFrame.src = activeGame.url;
+          if (bFrame) bFrame.src = activeGame.url;
+          AudioEngine.playPortalClickSfx(activeGame.id);
+        }
+      });
+
+      // Toggle Portal Below live mirror frame
+      document.getElementById("toggleBelowFrameBtn")?.addEventListener("click", () => {
+        const wrapper = document.getElementById("portalBelowFrameWrapper");
+        if (!wrapper) return;
+        wrapper.classList.toggle("hidden");
+      });
+
+      // VR tilt perspective on pointer/touch move
+      const stageWrapper = document.getElementById("modalPortalStageWrapper");
+      const tiltBox = document.getElementById("vrSplitContainer");
+      const yawReadout = document.getElementById("vrYawReadout");
+
+      const handleTiltMove = (clientX, clientY) => {
+        if (!appState.vrMode || !stageWrapper || !tiltBox) return;
+        const rect = stageWrapper.getBoundingClientRect();
+        const nx = ((clientX - rect.left) / Math.max(1, rect.width)) - 0.5;
+        const ny = ((clientY - rect.top) / Math.max(1, rect.height)) - 0.5;
+        const yaw = Math.round(nx * 14);
+        const pitch = Math.round(-ny * 10);
+        tiltBox.style.transform = `perspective(900px) rotateY(${yaw}deg) rotateX(${pitch}deg)`;
+        if (yawReadout) yawReadout.textContent = `YAW: ${yaw}° | PITCH: ${pitch}°`;
+      };
+
+      stageWrapper?.addEventListener("mousemove", (e) => handleTiltMove(e.clientX, e.clientY));
+      stageWrapper?.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches.length > 0) {
+          handleTiltMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      stageWrapper?.addEventListener("mouseleave", () => {
+        if (tiltBox) tiltBox.style.transform = "";
+        if (yawReadout) yawReadout.textContent = "YAW: 0° | PITCH: 0°";
+      });
+
+      // Escape key closes modal too
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const isOpen = backdrop && !backdrop.classList.contains("hidden");
+          if (isOpen) {
+            closePortalModal(true);
+          }
+        }
+      });
+    }
+
+    // 14. Initialize Application
+    window.addEventListener("DOMContentLoaded", () => {
+      FireworksEngine.init();
+      renderGamesTable();
+      renderModalQuickSwitch();
+      updateTelemetryUI();
+      applyVrModeUI();
+      applyAudioUI();
+      bindEvents();
+    });
+  </script>
+</body>
+</html>
